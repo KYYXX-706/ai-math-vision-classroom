@@ -19,3 +19,4 @@ THIRD-PARTY.txt
 .idea/
 .DS_Store
 Thumbs.db
+_site/
