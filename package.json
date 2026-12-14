@@ -11,7 +11,8 @@
     "build": "node build.cjs",
     "test": "node --test",
     "test:browser": "node scripts/browser.mjs",
-    "pages": "node scripts/pages.mjs"
+    "pages": "node scripts/pages.mjs",
+    "test:ocr": "node scripts/ocr.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",

@@ -1,10 +1,15 @@
 export function promptFor({ab,ac}){
  return '在 △ABC 中，AB='+ab+'，AC='+ac+'。P 在 AB 内部，Q 在线段 AC 上。若恰有两个不同的 Q 使 △APQ 与 △ABC 相似，求 AP 的取值范围。'
 }
+// Correct only the observed OCR phrase. Never guess side lengths or endpoints.
+export function parsePairOCR(raw){
+ const compact=raw.replace(/\s/g,'')
+ return parsePair(compact.replace(/(AP的?取值)学围/gi,'$1范围'))
+}
 export function parsePair(raw){
  const s=raw.normalize('NFKC').toUpperCase().replace(/\s/g,'').replace(/[△Δ▲∧^*]/g,'')
  if(!s.includes('APQ')||!s.includes('ABC')||!s.includes('相似'))return null
- const ab=Number(s.match(/AB=(\d{1,3})(?![.\d])/)?.[1]),ac=Number(s.match(/AC=(\d{1,3})(?![.\d])/)?.[1])
+ const ab=Number(s.match(/AB=(\d{1,3})(?![.\dA-Z/])/)?.[1]),ac=Number(s.match(/AC=(\d{1,3})(?![.\dA-Z/])/)?.[1])
  if(!ab||!ac||!/(?:点)?P在(?:线段)?AB(?:内部|上|内)/.test(s)||!/Q在(?:线段)?AC上/.test(s)||!/(?:两|2)个不同的(?:点)?Q/.test(s)||!/AP的?(取值)?范围/.test(s)||/延长|不含|不包括|端点除外|不重合|AC内部|Q在.{0,3}AC上[的且]不|平行|垂直|射线|≠|∥|⊥/.test(s))throw Error('请检查 AB、AC 的正整数长度和点的位置。此模板要求 P 在 AB 内部、Q 可取 C，且无附加条件。')
  return pair(ab,ac)
 }

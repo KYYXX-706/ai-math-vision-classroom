@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {pair,state,parsePair,promptFor} from '../shared/pair.mjs'
+import {pair,state,parsePair,parsePairOCR,promptFor} from '../shared/pair.mjs'
 import {parse,solve} from '../shared/math.mjs'
 import {recognize,demo,circleDemo} from '../shared/recognize.mjs'
 
@@ -59,4 +59,17 @@ test('圆周动点在移动后仍满足直径所对的圆周角为直角',()=>{
 })
 test('无法唯一确定的交点应提示错误',()=>{
   assert.throws(()=>compile('0 point A 0 0\n0 point B 1 0\n0 point C 0 1\n0 point D 1 1\n1 cross E AB CD'),/平行/)
+})
+
+const ocrText='在 ^ABC 中 ，AB=15，AC=9。P 在 AB 内部 ，Q 在线段 AC 上 。若恰有两个不同的 Q 使 ^APQ 与 ^ABC 相似 ， 求 AP 的取值学 围 。'
+test('OCR 只修正命中的取值范围短语，保留变式题边长',()=>{
+  assert.throws(()=>parsePair(ocrText))
+  const model=parsePairOCR(ocrText)
+  assert.deepEqual([model.ab,model.ac,state(model).answer],[15,9,'0 < AP ≤ 27/5'])
+})
+test('OCR 不猜测缺失数字或忽略端点限制',()=>{
+  for(const variant of ['AB=1S','AB=15.5','AB=0']){
+    assert.throws(()=>parsePairOCR(ocrText.replace('AB=15',variant)))
+  }
+  assert.throws(()=>parsePairOCR(ocrText.replace('AC 上','AC 上且不含端点')))
 })

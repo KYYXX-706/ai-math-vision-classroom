@@ -1,5 +1,5 @@
 import {validate,overlay,checkImage,cropper,photoScene} from '../shared/tools.js'
-import {parsePair,promptFor,pair,state,fraction} from '../shared/pair.mjs'
+import {parsePair,parsePairOCR,promptFor,pair,state,fraction} from '../shared/pair.mjs'
 import {createWorker} from 'tesseract.js'
 import {unzipSync} from 'fflate'
 import {parse,solve} from '../shared/math.mjs'
@@ -568,7 +568,7 @@ $('recognize').onclick=async()=>{
  if(id===version&&revision!==editing){$('notice').textContent='你已开始编辑，保留当前内容。需要时可重新识别。'}
  if(id===version&&revision===editing){
  let match
- try{match=parsePair(text)}catch{}
+ try{match=parsePairOCR(text)}catch{}
  if(match){
  $('question').value=promptFor(match)
  start(match,false)
