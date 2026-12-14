@@ -559,5 +559,16 @@ $('recognize').onclick=async()=>{
  }catch{$('notice').textContent='本机识别失败，请手动输入文字。'}finally{worker?.terminate();if(url)URL.revokeObjectURL(url);if(id===version){btn.disabled=false;btn.textContent='重新识别'}}
 }
 if($('lessonData').textContent){
- try{loadData(JSON.parse($('lessonData').textContent));$('present').click()}catch{$('question').value=samples[5];draw();$('notice').textContent='内嵌课件损坏。'}
-}else{$('question').value=samples[5];draw();$('question').value='';$('notice').textContent='画板预置了相似三角形示例，可直接开始授课。'}
+ try{loadData(JSON.parse($('lessonData').textContent));const savedStep=stage;$('present').click();go(savedStep)}catch{$('question').value=samples[5];draw();$('notice').textContent='内嵌课件损坏。'}
+}else{
+ const example = {'#similarity':5,'#quadratic':1,'#circle':7,'#construction':6}[location.hash]
+ $('question').value=samples[example||5]
+ draw()
+ if(example){
+  $('present').click()
+  go(example===5?2:3)
+ }else{
+  $('question').value=''
+  $('notice').textContent='画板预置了相似三角形示例，可直接开始授课。'
+ }
+}

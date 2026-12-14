@@ -616,5 +616,5 @@ $('recognize').onclick=async()=>{
  }catch{$('notice').textContent='本机识别失败，请手动输入文字。'}finally{worker?.terminate();if(url)URL.revokeObjectURL(url);if(id===version){btn.disabled=false;setMode()}}
 }
 if($('lessonData').textContent){
- try{loadData(JSON.parse($('lessonData').textContent));$('present').click()}catch{$('question').value=samples[5];draw();$('notice').textContent='内嵌课件损坏。'}
+ try{loadData(JSON.parse($('lessonData').textContent));const savedStep=stage;$('present').click();go(savedStep)}catch{$('question').value=samples[5];draw();$('notice').textContent='内嵌课件损坏。'}
 }else{$('question').value=samples[5];draw();$('notice').textContent='当前为示例。拍照或从相册选一张单题截图即可换题。'}

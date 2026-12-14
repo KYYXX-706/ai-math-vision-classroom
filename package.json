@@ -9,7 +9,9 @@
   },
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:browser": "node scripts/browser.mjs",
+    "pages": "node scripts/pages.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",
@@ -19,6 +21,7 @@
     "tesseract.js-core": "6.1.2"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
   }
 }

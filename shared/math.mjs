@@ -31,6 +31,9 @@ export function parse(text){
  }
  const [c,b,a]=sum()
  if(i!==tokens.length||(!a&&!b)||![a,b,c].every(v=>Number.isFinite(v)&&Math.abs(v)<=10000&&(!v||Math.abs(v)>=1e-6)))throw Error('请检查公式，平方写作 x² 或 x^2。')
+ // A single plotted interval cannot represent a union of separate domains.
+ if((s.match(/\[/g)||[]).length>1||(s.match(/(?:≤|<=)x(?:≤|<=)/g)||[]).length>1)
+  throw Error('一次只能指定一个闭区间。')
  const interval=s.match(/\[(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\]/)||s.match(/(-?\d+(?:\.\d+)?)(?:≤|<=)x(?:≤|<=)(-?\d+(?:\.\d+)?)/)
  if(!interval&&/[\[\]区间≤<>≥]/.test(s))throw Error('当前仅支持闭区间，请填写如 [2,5]。')
  const l=interval?+interval[1]:-3,r=interval?+interval[2]:3
