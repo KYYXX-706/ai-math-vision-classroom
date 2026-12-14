@@ -1,0 +1,30 @@
+name: 试讲反馈 · Classroom feedback
+description: 记录实际试用中顺手或不方便的地方。Share what you tried.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: "请只描述实际试用。公开反馈无需学校、人员、真实作业、链接中的令牌或设备码。"
+  - type: dropdown
+    id: task
+    attributes:
+      label: 实际试用内容 / Task
+      options:
+        - 相似三角形与临界点
+        - 区间最值
+        - 圆与动点
+        - 识别自编题目
+        - 手写或保存课件
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 使用环境、做了什么、是否完成 / Setup, actions and outcome
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: 建议与改进 / Suggestions

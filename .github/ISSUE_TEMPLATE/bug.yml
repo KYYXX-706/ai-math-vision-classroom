@@ -1,0 +1,28 @@
+name: 识别、数学或界面错误 · Bug
+description: 用内置示例或自编题复现问题。Use a synthetic example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "这是公开页面。不要上传真实作业、个人信息或登录资料。安全问题请使用私密报告。"
+  - type: input
+    id: environment
+    attributes:
+      label: 版本、设备与浏览器 / Version, device and browser
+      placeholder: "v1.0.0 · Web · iPadOS Safari"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小示例与操作步骤 / Reproduction
+      description: 使用内置示例名称、合成题干和操作顺序。
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 正确结果和实际结果 / Expected and observed
+      description: 涉及数学结论时，请说明公式和端点是否可取。
+    validations:
+      required: true
